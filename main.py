@@ -5,6 +5,9 @@ KisanMind FastAPI Backend
 - Dedicated endpoints: /api/weather, /api/prices, /api/schemes for React tab components
 """
 
+from dotenv import load_dotenv
+load_dotenv()
+
 import asyncio
 import logging
 import os

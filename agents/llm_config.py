@@ -19,6 +19,8 @@ Fallback behaviour:
 
 import os
 import logging
+from dotenv import load_dotenv
+load_dotenv()
 
 logger = logging.getLogger("kisanmind.llm_config")
 
@@ -26,7 +28,7 @@ logger = logging.getLogger("kisanmind.llm_config")
 # gemini-3.5-flash is the current GA "fast" Gemini model (mid-2026).
 # Override with GEMINI_MODEL in .env if you want a different one
 # (e.g. "gemini-3.5-pro", "gemini-flash-latest").
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
 # The CropDoc agent calls Gemini's vision endpoint directly (not through the
 # ADK agent's `model=`), so it gets its own override.
@@ -37,7 +39,7 @@ GEMINI_VISION_MODEL = os.getenv("GEMINI_VISION_MODEL", GEMINI_MODEL)
 # reaches Groq through LiteLLM, which Google ADK officially supports as a
 # "model connector" (pip install litellm).
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip()
-GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 # A Groq vision-capable model, used only as CropDoc's image-analysis fallback.
 GROQ_VISION_MODEL = os.getenv(
     "GROQ_VISION_MODEL", "meta-llama/llama-4-scout-17b-16e-instruct"
