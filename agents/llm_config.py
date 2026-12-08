@@ -21,6 +21,7 @@ import os
 import logging
 from dotenv import load_dotenv
 load_dotenv()
+load_dotenv("/etc/secrets/.env", override=False)
 
 logger = logging.getLogger("kisanmind.llm_config")
 
